@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BookMyStay</title>
+<meta name="claude:search" content="A hotel booking and management app. Guests browse sample hotels and reserve rooms; staff see a room board, check guests in and out, calculate bills, mark rooms clean and add rooms. Green and brass key-rack style.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#14261f;--mute:#56685f;--brand:#1f5443;--on:#fff;--brass:#a97a22;--busy:#9b3d3d;--line:#cdd8d2;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b17;--card:#182a23;--ink:#e7efea;--mute:#9db0a6;--brand:#7fc4a8;--on:#0f1b17;--brass:#e0b45c;--busy:#e58b8b;--line:#2d443a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b17;--card:#182a23;--ink:#e7efea;--mute:#9db0a6;--brand:#7fc4a8;--on:#0f1b17;--brass:#e0b45c;--busy:#e58b8b;--line:#2d443a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 16px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0 0 8px}
+p{margin:0;color:var(--mute)}
+section{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.room{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:40px 40px 8px 8px;padding:14px;text-align:center}
+.room.Occupied{border-top-color:var(--busy)}.room.Cleaning{border-top-color:var(--brass)}
+.room b{font:600 28px Fraunces,Georgia,serif;display:block}
+button,input,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--brand);color:var(--on);border:0;cursor:pointer;font-weight:600;margin-top:8px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form button{margin:0}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(340px,92vw)}
+dialog form{flex-direction:column;align-items:stretch}
+.room.Reserved{border-top-color:var(--brass)}.hotel{text-align:left;border-radius:8px}nav{display:flex;flex-wrap:wrap;gap:8px}nav button[aria-current]{outline:3px solid var(--brass)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}
+.wide{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Restful Nights</h1>
+<nav id="nav"><button data-t="find">Hotels</button><button data-t="hotel">Book a room</button><button data-t="desk">Front desk</button><button data-t="add-room">Add a room</button><button data-t="past">Past stays</button></nav>
+<section id="s-find"><h2>Find a hotel</h2><input id="q" placeholder="Search city or hotel" aria-label="Search city or hotel"><div class="grid" id="hotels" style="margin-top:12px"></div></section>
+<section id="s-hotel" hidden><div id="detail"></div></section>
+<div id="bar" hidden><p><select id="pick" aria-label="Hotel"></select></p><p id="stats"></p></div>
+<section id="s-desk" hidden><h2>Rooms</h2><div class="grid" id="rooms"></div></section>
+<section id="s-add-room" hidden><h2>Add a room</h2>
+<form id="add">
+<input name="no" placeholder="Room number" required>
+<select name="type"><option>Single</option><option>Double</option><option>Suite</option></select>
+<input name="rate" type="number" min="1" placeholder="Rate per night (₹)" required>
+<button>Add room</button>
+</form><p id="msg"></p></section>
+<section id="s-past" hidden><h2>Past stays</h2><div class="wide" id="history"></div></section>
+</main>
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data={rooms:[['101','Single',1500],['102','Single',1500],['201','Double',2500],['202','Double',2500],['301','Suite',5000]].map(([no,type,rate])=>({no,type,rate,status:'Free'})),history:[]};
+try{data=JSON.parse(localStorage.getItem('hotel'))||data}catch(e){}
+const H=[
+{name:'The Ganga Residency',city:'Varanasi',stars:4,about:'Riverside stay a short walk from the ghats.',perks:'Free Wi-Fi, breakfast, airport pickup'},
+{name:'Nawab Court',city:'Lucknow',stars:5,about:'Courtyard hotel with Awadhi dining.',perks:'Pool, restaurant, parking'},
+{name:'Pine Ridge Inn',city:'Manali',stars:3,about:'Quiet hill inn with mountain views.',perks:'Room heaters, café, parking'}];
+data.rooms.forEach(r=>r.h=r.h||0);
+[1,2].forEach(h=>{if(!data.rooms.some(r=>r.h===h))[['101','Single',1800],['102','Double',2800],['201','Suite',5500]].forEach(([no,type,rate])=>data.rooms.push({h,no,type,rate,status:'Free'}))});
+let hotel=0,open=-1;
+function guest(){
+const q=$('q').value.toLowerCase();
+$('hotels').innerHTML=H.map((h,i)=>(h.name+' '+h.city).toLowerCase().includes(q)?`<div class="room hotel"><h2>${h.name}</h2><p>${h.city}, ${h.stars}-star<br>From ₹${Math.min(...data.rooms.filter(r=>r.h===i).map(r=>r.rate))} a night</p><button data-h="${i}">View rooms</button></div>`:'').join('')||'<p>No hotels match. Try another city.</p>';
+const h=H[open];if(!h)$('detail').innerHTML='<h2>Book a room</h2><p>Choose a hotel in the Hotels tab first.</p>';
+else $('detail').innerHTML=`<h2>${h.name}</h2><p>${h.about} ${h.perks}.</p><div class="grid" style="margin-top:12px">`+data.rooms.map((r,i)=>r.h===open?`<div class="room ${r.status}"><b>${esc(r.no)}</b>${r.type}, ₹${r.rate}<br><button data-i="${i}" ${r.status==='Free'?'':'disabled'}>${r.status==='Free'?'Book':'Not available'}</button></div>`:'').join('')+'</div>';
+}
+$('q').oninput=guest;
+$('hotels').onclick=e=>{if(e.target.dataset.h){open=+e.target.dataset.h;guest();location.hash='hotel'}};
+$('detail').onclick=e=>{
+const r=data.rooms[e.target.dataset.i];if(!r)return;
+const today=new Date().toLocaleDateString('en-CA');
+ask(`<h2>Book room ${esc(r.no)}</h2><p>₹${r.rate} a night, pay at hotel</p><input name="guest" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><label>Check-in date <input name="date" type="date" min="${today}" value="${today}" required></label><label>Nights <input name="nights" type="number" min="1" value="1" required></label>`,f=>{
+Object.assign(r,{status:'Reserved',guest:f.get('guest'),phone:f.get('phone'),date:f.get('date'),nights:+f.get('nights')});save();
+const id='RFN'+Date.now().toString().slice(-6);
+ask(`<h2>Room booked</h2><p>Booking ${id}: ${H[r.h].name}, room ${esc(r.no)}, ${r.date}, total ₹${r.rate*r.nights}.</p>`,()=>{})});
+};
+const tabs=['find','hotel','desk','add-room','past'];
+function show(){
+const v=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'find';
+tabs.forEach(t=>$('s-'+t).hidden=t!==v);
+$('bar').hidden=v!=='desk'&&v!=='add-room';
+document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+$('nav').onclick=e=>{if(e.target.dataset.t)location.hash=e.target.dataset.t};
+addEventListener('hashchange',show);show();
+$('pick').innerHTML=H.map((h,i)=>`<option value="${i}">${h.name}</option>`).join('');
+$('pick').onchange=e=>{hotel=+e.target.value;draw()};
+const save=()=>{try{localStorage.setItem('hotel',JSON.stringify(data))}catch(e){}draw()};
+function draw(){
+guest();
+const n=s=>data.rooms.filter(r=>r.h===hotel&&r.status===s).length;
+$('stats').textContent=`${n('Free')} free, ${n('Occupied')} occupied, ${n('Reserved')} reserved, ${n('Cleaning')} being cleaned. Total earned (all hotels): ₹${data.history.reduce((t,h)=>t+h.total,0).toLocaleString('en-IN')}`;
+const label={Free:'Check in',Occupied:'Check out',Cleaning:'Mark as clean',Reserved:'Check in'};
+$('rooms').innerHTML=data.rooms.map((r,i)=>r.h!==hotel?'':`<div class="room ${r.status}"><b>${esc(r.no)}</b>${r.type}, ₹${r.rate}<p>${r.status==='Occupied'?esc(r.guest):r.status==='Reserved'?esc(r.guest)+', '+esc(r.phone)+', '+esc(r.date):r.status}</p><button data-i="${i}">${label[r.status]}</button></div>`).join('');
+$('history').innerHTML=data.history.length?'<table><tr><th>Guest<th>Room<th>Nights<th>Bill</tr>'+data.history.map(h=>`<tr><td>${esc(h.guest)}<td>${esc(h.room)}<td>${h.nights}<td>₹${h.total}`).join('')+'</table>':'<p>No stays yet. Bills appear here after check-out.</p>';
+}
+function ask(html,done){
+$('df').innerHTML=html+'<button value="ok">Confirm</button><button value="no" formnovalidate>Cancel</button>';
+const d=$('dlg');d.returnValue='';
+d.onclose=()=>{if(d.returnValue==='ok')done(new FormData($('df')))};
+d.showModal();
+}
+$('rooms').onclick=e=>{
+const r=data.rooms[e.target.dataset.i];if(!r)return;
+if(r.status==='Cleaning'){r.status='Free';save()}
+else if(r.status==='Reserved'){r.status='Occupied';save()}
+else if(r.status==='Free')ask(`<h2>Check in, room ${esc(r.no)}</h2><input name="guest" placeholder="Guest name" required><input name="phone" type="tel" placeholder="Phone number" required><input name="nights" type="number" min="1" value="1" required>`,f=>{Object.assign(r,{status:'Occupied',guest:f.get('guest'),phone:f.get('phone'),nights:+f.get('nights')});save()});
+else{const total=r.rate*r.nights;ask(`<h2>Check out, room ${esc(r.no)}</h2><p>${esc(r.guest)} (${esc(r.phone)}), ${r.nights} night(s). Bill: ₹${total}</p>`,()=>{data.history.unshift({guest:r.guest,room:r.no,nights:r.nights,total});r.status='Cleaning';save()})}
+};
+$('add').onsubmit=e=>{
+e.preventDefault();const f=new FormData(e.target),no=f.get('no').trim();
+if(!no||data.rooms.some(r=>r.h===hotel&&r.no===no)){$('msg').textContent='Enter a room number that is not already listed.';return}
+data.rooms.push({h:hotel,no,type:f.get('type'),rate:+f.get('rate'),status:'Free'});$('msg').textContent='';e.target.reset();save();
+};
+draw();
+</script>
+</body>
+</html>
