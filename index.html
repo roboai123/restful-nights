@@ -5,36 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restful Nights</title>
 <meta name="claude:search" content="A hotel booking and management app. Guests browse sample hotels and reserve rooms; staff see a room board, check guests in and out, calculate bills, mark rooms clean and add rooms. Green and brass key-rack style.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2ef;--card:#fff;--ink:#14261f;--mute:#56685f;--brand:#1f5443;--on:#fff;--brass:#a97a22;--busy:#9b3d3d;--line:#cdd8d2;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b17;--card:#182a23;--ink:#e7efea;--mute:#9db0a6;--brand:#7fc4a8;--on:#0f1b17;--brass:#e0b45c;--busy:#e58b8b;--line:#2d443a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1b17;--card:#182a23;--ink:#e7efea;--mute:#9db0a6;--brand:#7fc4a8;--on:#0f1b17;--brass:#e0b45c;--busy:#e58b8b;--line:#2d443a;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:20px 16px}
-h1,h2{font-family:Fraunces,Georgia,serif;margin:0 0 8px}
-p{margin:0;color:var(--mute)}
-section{margin-top:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.room{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:40px 40px 8px 8px;padding:14px;text-align:center}
-.room.Occupied{border-top-color:var(--busy)}.room.Cleaning{border-top-color:var(--brass)}
-.room b{font:600 28px Fraunces,Georgia,serif;display:block}
-button,input,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{background:var(--brand);color:var(--on);border:0;cursor:pointer;font-weight:600;margin-top:8px}
-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-form button{margin:0}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(340px,92vw)}
-dialog form{flex-direction:column;align-items:stretch}
-.room.Reserved{border-top-color:var(--brass)}.hotel{text-align:left;border-radius:8px}nav{display:flex;flex-wrap:wrap;gap:8px}nav button[aria-current]{outline:3px solid var(--brass)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}
-.wide{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+:root{--bg:#f5f7f6;--card:#fff;--ink:#12201c;--mute:#5d6d67;--brand:#0f6b50;--on:#fff;--gold:#f2b83b;--busy:#c2413b;--line:#e1e8e5;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1614;--card:#17221f;--ink:#edf4f1;--mute:#9fb0aa;--brand:#6fd0ac;--on:#08130f;--line:#293833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1614;--card:#17221f;--ink:#edf4f1;--mute:#9fb0aa;--brand:#6fd0ac;--on:#08130f;--line:#293833;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header div,main{max-width:1080px;margin:auto;padding:12px 16px}
+header div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:22px;font-weight:800}h2{margin:0 0 6px;font-size:19px;font-weight:800;line-height:1.3}p{margin:0;color:var(--mute)}
+section{margin-top:16px}
+button,input,select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--brand);color:var(--on);border:0;cursor:pointer;font-weight:600}button:hover{filter:brightness(1.1)}button:disabled{opacity:.4;cursor:default}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav button{background:none;color:var(--mute);border-radius:99px}nav button[aria-current]{background:var(--brand);color:var(--on)}
+.hero{background:linear-gradient(120deg,#0b4a38,#17906a);border-radius:20px;padding:44px 24px 24px}
+.hero h2{color:#fff;font-size:clamp(28px,5vw,44px);margin-bottom:20px}
+.search{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--card);border-radius:16px;padding:12px}
+.search label{display:flex;flex-direction:column;flex:1;min-width:130px;font-size:12px;font-weight:600;color:var(--mute)}
+.search button{background:var(--gold);color:#12201c;padding:11px 32px}
+#cities,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 16px}
+#hotels,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:12px 0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.card,.room{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #0000000f}
+.card{display:flex;flex-direction:column}.art{width:100%;height:170px}
+.info{padding:14px;flex:1}.stars{color:var(--gold)}
+.tag{display:inline-block;background:var(--bg);border-radius:6px;padding:2px 8px;margin:8px 4px 0 0;font-size:12px}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 14px;border-top:1px solid var(--line)}.price b{font-size:22px;font-weight:800}
+.price strong{background:var(--brand);color:var(--on);border-radius:8px;padding:2px 8px}.price button{width:100%}
+.room{padding:16px;text-align:center;border-top:5px solid var(--brand)}.room b{display:block;font-size:26px}.room button{margin-top:10px;width:100%}
+.room.Occupied{border-top-color:var(--busy)}.room.Cleaning,.room.Reserved{border-top-color:var(--gold)}
+form{display:flex;flex-wrap:wrap;gap:8px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(360px,92vw)}dialog form{flex-direction:column}
+.wide{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 </style>
 </head>
 <body>
-<main>
+<header><div>
 <h1><svg viewBox="0 0 120 128" width="44" height="47" aria-hidden="true" style="vertical-align:middle;margin-right:8px"><circle cx="60" cy="64" r="56" fill="#1f5443"/><circle cx="60" cy="64" r="49" fill="none" stroke="#e0b45c" stroke-width="2"/><g fill="none" stroke="#e0b45c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="42" r="15"/><path d="M60 57v47M60 86h16M60 101h12"/></g><circle cx="60" cy="42" r="4" fill="#e0b45c"/></svg>Restful Nights</h1>
 <nav id="nav"><button data-t="find">Hotels</button><button data-t="hotel">Book a room</button><button data-t="desk">Front desk</button><button data-t="add-room">Add a room</button><button data-t="past">Past stays</button></nav>
-<section id="s-find"><h2>Find a hotel</h2><input id="q" placeholder="Search city or hotel" aria-label="Search city or hotel"><div class="grid" id="hotels" style="margin-top:12px"></div></section>
+</div></header>
+<main>
+<section id="s-find">
+<div class="hero"><h2>Find your next stay</h2>
+<div class="search"><label>Destination or hotel<input id="q" placeholder="Where to?"></label><label>Check-in<input id="when" type="date"></label><label>Nights<input id="nts" type="number" min="1" value="1"></label><label>Guests<select id="ppl"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label><button id="go">Search</button></div></div>
+<div id="cities"></div>
+<div class="tools"><select id="star" aria-label="Star rating"><option value="0">All star ratings</option><option value="4">4 stars and up</option><option value="5">5 stars</option></select><select id="max" aria-label="Budget"><option value="999999">Any price</option><option value="1500">Up to ₹1,500</option><option value="3000">Up to ₹3,000</option><option value="5000">Up to ₹5,000</option></select><select id="sort" aria-label="Sort"><option value="top">Top rated</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div>
+<p id="count"></p><div id="hotels"></div>
+<p>Hotels, prices and ratings shown are sample data.</p></section>
 <section id="s-hotel" hidden><div id="detail"></div></section>
 <div id="bar" hidden><p><select id="pick" aria-label="Hotel"></select></p><p id="stats"></p></div>
 <section id="s-desk" hidden><h2>Rooms</h2><div class="grid" id="rooms"></div></section>
@@ -54,24 +74,41 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let data={rooms:[['101','Single',1500],['102','Single',1500],['201','Double',2500],['202','Double',2500],['301','Suite',5000]].map(([no,type,rate])=>({no,type,rate,status:'Free'})),history:[]};
 try{data=JSON.parse(localStorage.getItem('hotel'))||data}catch(e){}
 const H=[
-{name:'The Ganga Residency',city:'Varanasi',stars:4,about:'Riverside stay a short walk from the ghats.',perks:'Free Wi-Fi, breakfast, airport pickup'},
-{name:'Nawab Court',city:'Lucknow',stars:5,about:'Courtyard hotel with Awadhi dining.',perks:'Pool, restaurant, parking'},
-{name:'Pine Ridge Inn',city:'Manali',stars:3,about:'Quiet hill inn with mountain views.',perks:'Room heaters, café, parking'}];
+['The Ganga Residency','Varanasi',4,8.6,1500,'Riverside stay a short walk from the ghats.','Free Wi-Fi,Breakfast,Airport pickup'],
+['Nawab Court','Lucknow',5,9.1,1800,'Courtyard hotel with Awadhi dining.','Pool,Restaurant,Parking'],
+['Pine Ridge Inn','Manali',3,8.2,1800,'Quiet hill inn with mountain views.','Room heaters,Café,Parking'],
+['Palm Tide Resort','Goa',4,8.8,3200,'Relaxed resort close to the beach.','Pool,Breakfast,Free Wi-Fi'],
+['Rose City Haveli','Jaipur',4,8.9,2400,'Heritage haveli with a rooftop terrace.','Rooftop dining,Parking,Free Wi-Fi'],
+['Capital Suites','Delhi',3,7.9,1400,'Practical city stay near the metro.','Free Wi-Fi,Lift,Laundry'],
+['Harbour View','Mumbai',5,9.0,4800,'Sea-facing rooms in the city.','Sea view,Gym,Restaurant'],
+['Lake Lantern Palace','Udaipur',5,9.4,4500,'Lakeside rooms with sunset views.','Lake view,Spa,Breakfast']
+].map(([name,city,stars,score,p,about,perks])=>({name,city,stars,score,p,about,perks:perks.split(',').join(', ')}));
 data.rooms.forEach(r=>r.h=r.h||0);
-[1,2].forEach(h=>{if(!data.rooms.some(r=>r.h===h))[['101','Single',1800],['102','Double',2800],['201','Suite',5500]].forEach(([no,type,rate])=>data.rooms.push({h,no,type,rate,status:'Free'}))});
+H.forEach(({p},h)=>{if(h&&!data.rooms.some(r=>r.h===h))[['101','Single',p],['102','Double',Math.round(p*1.6)],['201','Suite',p*3]].forEach(([no,type,rate])=>data.rooms.push({h,no,type,rate,status:'Free'}))});
+const cap={Single:1,Double:2,Suite:4};
+const art=i=>{const [a,b]=[['#7ec8e3','#2f7d6b'],['#f6c177','#9a5b3a'],['#b8d4f0','#48688a'],['#8fe0e6','#d9a85c'],['#f4a996','#a84f5c'],['#c9c3ea','#4d4a78'],['#8ab6f0','#1f4b7a'],['#f7b9c4','#5a5f94']][i%8];return `<svg class="art" viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="170" fill="${a}"/><circle cx="232" cy="36" r="18" fill="#fff6d8"/><path d="M0 120Q70 70 140 112T280 96V170H0z" fill="${b}" opacity=".55"/><path d="M0 145Q90 125 180 148T280 138V170H0z" fill="${b}"/><path d="M80 150V62h90v88zM170 150V92h40v58z" fill="#fff"/><path d="M74 62l51-26 51 26z" fill="${b}"/><path d="M92 76h14v16H92zM118 76h14v16h-14zM144 76h14v16h-14zM92 104h14v16H92zM144 104h14v16h-14zM182 104h16v16h-16zM116 150v-32a9 9 0 0 1 18 0v32z" fill="${b}"/></svg>`};
+const money=n=>'₹'+n.toLocaleString('en-IN');
 let hotel=0,open=-1;
 function guest(){
 const q=$('q').value.toLowerCase();
-$('hotels').innerHTML=H.map((h,i)=>(h.name+' '+h.city).toLowerCase().includes(q)?`<div class="room hotel"><h2>${h.name}</h2><p>${h.city}, ${h.stars}-star<br>From ₹${Math.min(...data.rooms.filter(r=>r.h===i).map(r=>r.rate))} a night</p><button data-h="${i}">View rooms</button></div>`:'').join('')||'<p>No hotels match. Try another city.</p>';
+const list=H.map((h,i)=>{const fit=data.rooms.filter(r=>r.h===i&&r.status==='Free'&&cap[r.type]>=+$('ppl').value);return {...h,i,from:fit.length?Math.min(...fit.map(r=>r.rate)):0}})
+.filter(h=>h.from&&h.from<=+$('max').value&&h.stars>=+$('star').value&&(h.name+' '+h.city).toLowerCase().includes(q.trim()));
+const by=$('sort').value;list.sort((a,b)=>by==='top'?b.score-a.score:by==='low'?a.from-b.from:b.from-a.from);
+$('count').textContent=list.length+' stay(s) found';
+$('hotels').innerHTML=list.map(h=>`<article class="card">${art(h.i)}<div class="info"><h2>${h.name}</h2><span class="stars">${'★'.repeat(h.stars)}</span> ${h.city}<p>${h.about}</p>${h.perks.split(', ').map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="price"><strong>${h.score}/10</strong><b>${money(h.from)}</b><p>per night</p><button data-h="${h.i}">View rooms</button></div></article>`).join('')||'<p>No stays match. Try changing the filters.</p>';
 const h=H[open];if(!h)$('detail').innerHTML='<h2>Book a room</h2><p>Choose a hotel in the Hotels tab first.</p>';
 else $('detail').innerHTML=`<h2>${h.name}</h2><p>${h.about} ${h.perks}.</p><div class="grid" style="margin-top:12px">`+data.rooms.map((r,i)=>r.h===open?`<div class="room ${r.status}"><b>${esc(r.no)}</b>${r.type}, ₹${r.rate}<br><button data-i="${i}" ${r.status==='Free'?'':'disabled'}>${r.status==='Free'?'Book':'Not available'}</button></div>`:'').join('')+'</div>';
 }
-$('q').oninput=guest;
+$('q').oninput=$('ppl').onchange=$('star').onchange=$('max').onchange=$('sort').onchange=()=>guest();
+$('go').onclick=()=>{guest();$('count').scrollIntoView()};
+$('when').value=$('when').min=new Date().toLocaleDateString('en-CA');
+$('cities').innerHTML=H.map(h=>`<button class="chip">${h.city}</button>`).join('');
+$('cities').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;guest()}};
 $('hotels').onclick=e=>{if(e.target.dataset.h){open=+e.target.dataset.h;guest();location.hash='hotel'}};
 $('detail').onclick=e=>{
 const r=data.rooms[e.target.dataset.i];if(!r)return;
 const today=new Date().toLocaleDateString('en-CA');
-ask(`<h2>Book room ${esc(r.no)}</h2><p>₹${r.rate} a night, pay at hotel</p><input name="guest" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><label>Check-in date <input name="date" type="date" min="${today}" value="${today}" required></label><label>Nights <input name="nights" type="number" min="1" value="1" required></label>`,f=>{
+ask(`<h2>Book room ${esc(r.no)}</h2><p>₹${r.rate} a night, pay at hotel</p><input name="guest" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><label>Check-in date <input name="date" type="date" min="${today}" value="${$('when').value||today}" required></label><label>Nights <input name="nights" type="number" min="1" value="${+$('nts').value||1}" required></label>`,f=>{
 Object.assign(r,{status:'Reserved',guest:f.get('guest'),phone:f.get('phone'),date:f.get('date'),nights:+f.get('nights')});save();
 const id='RFN'+Date.now().toString().slice(-6);
 ask(`<h2>Room booked</h2><p>Booking ${id}: ${H[r.h].name}, room ${esc(r.no)}, ${r.date}, total ₹${r.rate*r.nights}.</p>`,()=>{})});
